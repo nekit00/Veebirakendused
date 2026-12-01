@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import ItemList from './ItemList.vue';
+import MessageDemo from './MessageDemo.vue';
 
 // Olulisuse tasemed: mida suurem number, seda olulisem
 const importanceLevels = [
@@ -9,6 +10,7 @@ const importanceLevels = [
     {value: 1, label: 'Madal'},
 ];
 
+const page = ref('todo');
 let message = ref('');
 let importance = ref(2);
 let i = 1;
@@ -42,6 +44,16 @@ let toDoItems = computed(() => [...items.value].filter(item => !item.isDone).sor
 
 <template>
     <div class="container content mt-2">
+        <div class="tabs">
+            <ul>
+                <li :class="{'is-active': page === 'todo'}"><a @click="page = 'todo'">Todo</a></li>
+                <li :class="{'is-active': page === 'message'}"><a @click="page = 'message'">Message demo</a></li>
+            </ul>
+        </div>
+
+        <MessageDemo v-if="page === 'message'"></MessageDemo>
+
+        <template v-else>
         <div class="field has-addons">
             <div class="control is-expanded">
                 <input @keydown.enter="add" v-model="message" class="input" type="text" placeholder="Add item">
@@ -65,6 +77,7 @@ let toDoItems = computed(() => [...items.value].filter(item => !item.isDone).sor
         <ItemList :items="sortedItems" title="All items"></ItemList>
         <ItemList :items="doneItems" title="Done items"></ItemList>
         <ItemList :items="toDoItems" title="ToDo items"></ItemList>
+        </template>
     </div>
 </template>
 
